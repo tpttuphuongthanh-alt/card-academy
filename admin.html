@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Quản Trị Khóa Học – CARD ACADEMY</title>
+  <meta name="description" content="Hệ thống quản lý khóa học, theo dõi thống kê cấp độ và thao tác CRUD khóa học trên nền tảng CARD ACADEMY.">
+  
+  <!-- Favicon & Stylesheet -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: var(--color-light);">
+
+  <div class="admin-layout-wrapper">
+    
+    <!-- 1. SIDEBAR QUẢN TRỊ -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div>
+        <!-- Logo chính thức -->
+        <a href="index.html" class="admin-sidebar-logo-box" title="Card Academy Home">
+          <img src="assets/images/logo.png" alt="Card Academy Logo">
+        </a>
+        <div class="admin-sidebar-badge">
+          <i class="fa-solid fa-shield-halved"></i> ADMIN DASHBOARD
+        </div>
+
+        <div class="admin-nav-group-title">Điều Hướng Quản Trị</div>
+        <nav class="admin-sidebar-nav">
+          <a href="#dashboard" class="admin-nav-link active">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#coursesSection" class="admin-nav-link">
+            <i class="fa-solid fa-book-bookmark"></i>
+            <span>Quản Lý Khóa Học</span>
+          </a>
+          <a href="index.html" class="admin-nav-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Quay về Trang chủ</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Footer Sidebar: Trạng thái kết nối, Sao lưu localStorage & Đăng xuất -->
+      <div class="admin-sidebar-footer">
+        <div class="admin-demo-box" id="adminSidebarStatusBox">
+          <span class="demo-tag" id="adminSidebarStatusTag"><i class="fa-solid fa-database"></i> Đang kiểm tra...</span>
+          <p id="adminSidebarStatusDesc">Đang xác thực phiên Quản trị viên với Supabase Auth...</p>
+          <button type="button" id="adminBackupLocalBtn" class="btn btn-sm btn-outline-gold" style="width: 100%; font-size: 0.75rem; padding: 6px 10px; margin-bottom: 6px;">
+            <i class="fa-solid fa-download"></i> Sao lưu localStorage (.json)
+          </button>
+          <button type="button" id="adminLogoutBtn" class="btn btn-sm" style="width: 100%; font-size: 0.75rem; padding: 6px 10px; background: rgba(220, 38, 38, 0.15); color: #fca5a5; border: 1px solid rgba(220, 38, 38, 0.35);">
+            <i class="fa-solid fa-right-from-bracket"></i> Đăng Xuất
+          </button>
+        </div>
+        <div style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.5); text-align: center;">
+          Card Academy v2.0 • Admin Portal
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. KHU VỰC NỘI DUNG CHÍNH (MAIN CONTENT) -->
+    <main class="admin-main-content">
+      
+      <!-- TOP HEADER BAR -->
+      <div class="admin-top-header" id="dashboard">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="mobile-sidebar-toggle" id="adminMobileSidebarToggle" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="admin-page-title">
+            <h1>Quản Lý Khóa Học</h1>
+            <p>Bảng điều khiển danh mục bài giảng, cấp độ đào tạo và thao tác CRUD</p>
+          </div>
+        </div>
+
+        <div class="admin-top-actions">
+          <span class="demo-status-pill" id="adminTopStatusPill">
+            <i class="fa-solid fa-spinner fa-spin" style="color: var(--color-navy);"></i>
+            Đang kết nối Supabase...
+          </span>
+
+          <div class="admin-user-pill">
+            <div class="admin-avatar">AD</div>
+            <div>
+              <div id="adminUserEmailDisplay" style="font-size: 0.82rem; font-weight: 700; color: var(--color-navy);">Admin Quản Trị</div>
+              <small id="adminSessionStatusDisplay" style="font-size: 0.72rem; color: var(--color-success); font-weight: 600;">● Đang xác thực...</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THÔNG BÁO BẢO MẬT & KIẾN TRÚC HỆ THỐNG -->
+      <div class="admin-architecture-notice">
+        <h4>
+          <i class="fa-solid fa-circle-nodes" style="color: var(--color-navy);"></i>
+          Kiến Trúc Tích Hợp Supabase (Phase 2 & 3 Ready)
+        </h4>
+        <p>
+          Mọi thao tác Thêm, Sửa, Xóa dưới đây hiện đang được lưu trữ trong bộ nhớ tạm của trình duyệt (<code>localStorage</code>) phục vụ kiểm thử giao diện. Cấu trúc dữ liệu đã được thiết kế đồng bộ với lược đồ <code>database/schema.sql</code>, sẵn sàng kết nối trực tiếp với <strong>Supabase Auth</strong> và bảo mật bằng chính sách <strong>Row Level Security (RLS)</strong> ở giai đoạn tiếp theo. Tuyệt đối không lưu trữ khóa bảo mật <code>service_role</code> ở phía frontend.
+        </p>
+      </div>
+
+      <!-- 3. DASHBOARD METRICS: TỔNG SỐ KHÓA HỌC & SỐ LƯỢNG THEO CẤP ĐỘ -->
+      <div class="admin-metrics-grid">
+        <!-- Thẻ 1: Tổng số khóa học -->
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Tổng Số Khóa Học</span>
+            <div class="metric-value" id="adminTotalCourses">0</div>
+          </div>
+          <div class="metric-icon-wrap icon-navy">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+        </div>
+
+        <!-- Thẻ 2: Cấp độ Cơ bản -->
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Cấp Độ: Cơ Bản</span>
+            <div class="metric-value" id="adminCountCoban" style="color: #16a34a;">0</div>
+          </div>
+          <div class="metric-icon-wrap icon-green">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+        </div>
+
+        <!-- Thẻ 3: Cấp độ Trung cấp -->
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Cấp Độ: Trung Cấp</span>
+            <div class="metric-value" id="adminCountTrungcap" style="color: #d97706;">0</div>
+          </div>
+          <div class="metric-icon-wrap icon-gold">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+        </div>
+
+        <!-- Thẻ 4: Cấp độ Nâng cao -->
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Cấp Độ: Nâng Cao</span>
+            <div class="metric-value" id="adminCountNangcao" style="color: #dc2626;">0</div>
+          </div>
+          <div class="metric-icon-wrap icon-blue">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. KHU VỰC BẢNG QUẢN LÝ KHÓA HỌC -->
+      <section id="coursesSection">
+        
+        <!-- THANH CÔNG CỤ: TÌM KIẾM, LỌC & NÚT THÊM KHÓA HỌC -->
+        <div class="admin-toolbar-wrap">
+          <div class="admin-filters">
+            <!-- Ô tìm kiếm -->
+            <div class="admin-search-input">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="adminSearchInput" placeholder="Tìm theo mã hoặc tên khóa học...">
+            </div>
+
+            <!-- Lọc danh mục -->
+            <select id="adminCategoryFilter" class="admin-select" title="Lọc theo danh mục">
+              <option value="all">Tất cả danh mục</option>
+              <option value="f0">Nhập môn F0</option>
+              <option value="cashback">Tối ưu Hoàn tiền</option>
+              <option value="miles">Săn Dặm bay</option>
+              <option value="cic">Quản trị Nợ & CIC</option>
+              <option value="capital">Đòn bẩy Vốn</option>
+            </select>
+
+            <!-- Lọc cấp độ -->
+            <select id="adminLevelFilter" class="admin-select" title="Lọc theo cấp độ">
+              <option value="all">Tất cả cấp độ</option>
+              <option value="Cơ bản">Cơ bản</option>
+              <option value="Trung cấp">Trung cấp</option>
+              <option value="Nâng cao">Nâng cao</option>
+            </select>
+          </div>
+
+          <!-- Nút hành động -->
+          <div class="admin-actions-bar">
+            <button class="btn btn-outline-navy btn-sm btn-reset-sample-data" title="Khôi phục dữ liệu ban đầu">
+              <i class="fa-solid fa-rotate-left"></i> Khôi phục mẫu
+            </button>
+            <button id="adminAddCourseBtn" class="btn btn-gold btn-sm">
+              <i class="fa-solid fa-circle-plus"></i> Thêm Khóa Học
+            </button>
+          </div>
+        </div>
+
+        <!-- BẢNG DANH SÁCH KHÓA HỌC -->
+        <div class="admin-table-container">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 120px;">Mã Khóa Học</th>
+                  <th>Tên Khóa Học</th>
+                  <th style="width: 170px;">Danh Mục</th>
+                  <th style="width: 140px;">Cấp Độ</th>
+                  <th style="width: 110px; text-align: center;">Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminCoursesTableBody">
+                <!-- Javascript sẽ tự động nạp danh sách khóa học tại đây -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER ADMIN -->
+      <footer style="padding: 24px 0 10px; font-size: 0.85rem; color: var(--color-gray-500); text-align: center; border-top: 1px solid var(--color-gray-200);">
+        © 2026 CARD ACADEMY – Hệ thống quản trị nội dung khóa học (Giao diện Demo). Mọi quyền được bảo lưu.
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ==============================================================================
+       5. MODAL FORM: THÊM / CHỈNH SỬA KHÓA HỌC
+       ============================================================================== -->
+  <div class="admin-modal-overlay" id="courseFormModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 id="courseModalTitle">Thêm Khóa Học Mới</h3>
+        <button class="admin-modal-close" onclick="closeCourseModal()" aria-label="Đóng cửa sổ">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="courseForm">
+        <div class="admin-modal-body">
+          <div class="form-grid-2">
+            <!-- Mã khóa học -->
+            <div class="form-group">
+              <label class="form-label" for="courseCodeInput">Mã Khóa Học <span style="color: var(--color-danger);">*</span></label>
+              <input type="text" id="courseCodeInput" required class="form-control" placeholder="Ví dụ: card-701">
+              <small style="color: var(--color-gray-500); font-size: 0.78rem;">Định danh duy nhất (Slug ID) cho khóa học</small>
+            </div>
+
+            <!-- Cấp độ -->
+            <div class="form-group">
+              <label class="form-label" for="courseLevelSelect">Cấp Độ Đào Tạo <span style="color: var(--color-danger);">*</span></label>
+              <select id="courseLevelSelect" class="form-control" required>
+                <option value="Cơ bản">Cơ bản (Người mới bắt đầu)</option>
+                <option value="Trung cấp">Trung cấp (Đã có thẻ)</option>
+                <option value="Nâng cao">Nâng cao (Chuyên gia/Doanh chủ)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tên khóa học -->
+          <div class="form-group">
+            <label class="form-label" for="courseTitleInput">Tên Khóa Học <span style="color: var(--color-danger);">*</span></label>
+            <input type="text" id="courseTitleInput" required class="form-control" placeholder="Nhập tên khóa học chuyên sâu...">
+          </div>
+
+          <!-- Danh mục -->
+          <div class="form-group">
+            <label class="form-label" for="courseCategorySelect">Danh Mục Khóa Học <span style="color: var(--color-danger);">*</span></label>
+            <select id="courseCategorySelect" class="form-control" required>
+              <option value="f0">Nhập môn Thẻ tín dụng F0</option>
+              <option value="cashback">Tối ưu Hoàn tiền (Cashback)</option>
+              <option value="miles">Săn Dặm bay & Hạng sang</option>
+              <option value="cic">Quản trị Nợ & Điểm CIC</option>
+              <option value="capital">Đòn bẩy Vốn 45 - 55 Ngày</option>
+            </select>
+          </div>
+
+          <!-- Mô tả tóm tắt -->
+          <div class="form-group">
+            <label class="form-label" for="courseSummaryInput">Mô Tả Tóm Tắt <span style="color: var(--color-danger);">*</span></label>
+            <textarea id="courseSummaryInput" rows="3" required class="form-control" placeholder="Tóm tắt ngắn gọn nội dung và giá trị khóa học mang lại..."></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <!-- Hình ảnh -->
+            <div class="form-group">
+              <label class="form-label" for="courseImageInput">URL Hình Ảnh Thumbnail</label>
+              <input type="url" id="courseImageInput" class="form-control" placeholder="https://images.unsplash.com/...">
+            </div>
+
+            <!-- URL YouTube -->
+            <div class="form-group">
+              <label class="form-label" for="courseYoutubeInput">URL Video YouTube</label>
+              <input type="url" id="courseYoutubeInput" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+          </div>
+
+          <div style="background: var(--color-light); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.8rem; color: var(--color-navy); border-left: 3px solid var(--color-gold);">
+            <i class="fa-solid fa-circle-info"></i> Lưu ý: Dữ liệu này sẽ được lưu tạm thời vào <code>localStorage</code> của trình duyệt phục vụ kiểm thử.
+          </div>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="btn btn-outline-navy" onclick="closeCourseModal()" style="padding: 10px 20px; font-weight: 600;">
+            <i class="fa-solid fa-xmark"></i> Hủy Bỏ
+          </button>
+          <button type="submit" id="saveCourseBtn" class="btn btn-gold" style="padding: 10px 24px; font-weight: 700; box-shadow: 0 4px 12px rgba(244, 180, 0, 0.4);">
+            <i class="fa-solid fa-floppy-disk"></i> Lưu Khóa Học
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       6. MODAL XÁC NHẬN XÓA KHÓA HỌC
+       ============================================================================== -->
+  <div class="admin-modal-overlay" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="admin-modal-box" style="max-width: 480px;">
+      <div class="admin-modal-header" style="background: #fef2f2; border-bottom-color: #fee2e2;">
+        <h3 id="deleteModalTitle" style="color: #b91c1c; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-triangle-exclamation"></i> Xác Nhận Xóa Khóa Học
+        </h3>
+        <button class="admin-modal-close" onclick="closeDeleteModal()" aria-label="Đóng cửa sổ">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="admin-modal-body">
+        <p style="color: var(--color-gray-700); font-size: 0.95rem; margin-bottom: 12px;">
+          Bạn có chắc chắn muốn xóa khóa học sau khỏi hệ thống demo?
+        </p>
+        <div id="deleteCourseInfo" style="background: var(--color-light); padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.9rem; color: var(--color-navy); border: 1px solid var(--color-gray-200); margin-bottom: 14px;">
+          <!-- Thông tin khóa học cần xóa sẽ hiện ở đây -->
+        </div>
+        <p style="color: #dc2626; font-size: 0.82rem; margin: 0;">
+          <i class="fa-solid fa-circle-exclamation"></i> Thao tác này sẽ xóa khóa học khỏi bộ nhớ <code>localStorage</code> của trình duyệt. Bạn có thể khôi phục lại bất kỳ lúc nào bằng nút "Khôi phục mẫu".
+        </p>
+      </div>
+
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn-sm btn-outline-navy" onclick="closeDeleteModal()">
+          Hủy Bỏ
+        </button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-sm" style="background: #dc2626; color: #fff; font-weight: 700;">
+          <i class="fa-solid fa-trash-can"></i> Xác Nhận Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT MODULES -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

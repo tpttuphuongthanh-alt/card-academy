@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Academy – Học Viện Đào Tạo Kiến Thức Thẻ Tín Dụng Hàng Đầu</title>
+  <meta name="description" content="Card Academy – Nền tảng đào tạo chuyên sâu về thẻ tín dụng, tối ưu dòng tiền, săn hoàn tiền cashback, dặm bay và bảo vệ điểm tín dụng CIC vững chắc.">
+  
+  <!-- Favicon & Stylesheet -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <aside class="top-bar">
+    <div class="container top-bar-content">
+      <div>
+        <span class="top-bar-badge">MỚI NHẤT</span>
+        <span>Khóa học Nhập môn Thẻ tín dụng F0 đang được tài trợ <strong>học phí 0đ</strong> cho 500 thành viên mới!</span>
+      </div>
+      <div class="top-bar-contact">
+        <a href="tel:1900888666"><i class="fa-solid fa-phone"></i> 1900 888 666</a>
+        <a href="mailto:support@cardacademy.vn"><i class="fa-solid fa-envelope"></i> contact@cardacademy.vn</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 2. HEADER & NAVIGATION -->
+  <header class="header">
+    <div class="container navbar">
+      <!-- LOGO CHÍNH THỨC -->
+      <a href="index.html" class="logo-container" title="Card Academy - Học Viện Thẻ Tín Dụng">
+        <img src="assets/images/logo.png" alt="Card Academy Logo" class="brand-logo">
+      </a>
+
+      <!-- MENU ĐIỀU HƯỚNG TỐI ƯU -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link active">Trang Chủ</a>
+        <a href="#courses" class="nav-link">Khóa Học</a>
+        <a href="about.html" class="nav-link">Về Chúng Tôi</a>
+        <a href="#calculator" class="nav-link">Công Cụ Tính Hoàn Tiền</a>
+        <!-- Nút cho Mobile -->
+        <a href="login.html" class="nav-link nav-mobile-only"><i class="fa-regular fa-user"></i> Đăng Nhập</a>
+        <div class="nav-mobile-only" style="margin-top: 6px;">
+          <a href="#courses" class="btn btn-gold" style="width: 100%;">
+            <i class="fa-solid fa-graduation-cap"></i> Bắt Đầu Học Ngay
+          </a>
+        </div>
+      </nav>
+
+      <!-- HÀNH ĐỘNG HEADER DESKTOP -->
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-navy btn-sm">
+          <i class="fa-regular fa-user"></i> Đăng Nhập
+        </a>
+        <a href="#courses" class="btn btn-gold btn-sm">
+          <i class="fa-solid fa-graduation-cap"></i> Bắt Đầu Học Ngay
+        </a>
+      </div>
+
+      <!-- NÚT MOBILE TOGGLE -->
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Mở menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION (PHONG CÁCH HỌC VIỆN TÀI CHÍNH) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <i class="fa-solid fa-shield-halved"></i> Học Viện Tài Chính & Tín Dụng Cá Nhân Tiên Phong
+        </div>
+        <h1 class="hero-title">
+          Làm Chủ Thẻ Tín Dụng – Biến Chi Tiêu Thành <span class="highlight-gold">Tài Sản & Đặc Quyền</span>
+        </h1>
+        <p class="hero-description">
+          Đừng để thẻ tín dụng là gánh nặng nợ nần! Hãy trang bị kiến thức thực chiến từ chuyên gia ngân hàng để tận dụng 45 - 55 ngày vốn 0%, tối đa hóa hoàn tiền 20 triệu/năm và xây dựng điểm tín dụng CIC chuẩn AAA.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#courses" class="btn btn-gold btn-lg">
+            <i class="fa-solid fa-graduation-cap"></i> Khám Phá Khóa Học
+          </a>
+          <a href="#calculator" class="btn btn-outline-gold btn-lg">
+            <i class="fa-solid fa-calculator"></i> Tính Số Tiền Bạn Bỏ Lỡ
+          </a>
+        </div>
+
+        <div class="hero-trust-points">
+          <div class="hero-trust-point">
+            <i class="fa-solid fa-circle-check"></i> 100% Thực chiến
+          </div>
+          <div class="hero-trust-point">
+            <i class="fa-solid fa-circle-check"></i> Chuyên gia Big4 Ngân hàng
+          </div>
+          <div class="hero-trust-point">
+            <i class="fa-solid fa-circle-check"></i> Hỗ trợ giải đáp 24/7
+          </div>
+        </div>
+      </div>
+
+      <!-- ĐỒ HỌA THẺ TÍN DỤNG CAO CẤP (CSS FINANCIAL MOCKUP) -->
+      <div class="hero-visual">
+        <div class="card-stack">
+          <!-- Thẻ Gold VIP -->
+          <div class="credit-card card-gold">
+            <div class="card-top">
+              <div class="card-chip"></div>
+              <div class="card-brand-name">CARD ACADEMY</div>
+            </div>
+            <div class="card-number">•••• •••• •••• 8899</div>
+            <div class="card-bottom">
+              <div>
+                <div class="card-holder">Chủ thẻ danh dự</div>
+                <div class="card-holder-name">PREMIUM MEMBER</div>
+              </div>
+              <div class="card-type">PLATINUM</div>
+            </div>
+          </div>
+
+          <!-- Thẻ Navy Signature -->
+          <div class="credit-card card-navy">
+            <div class="card-top">
+              <div class="card-chip"></div>
+              <div class="card-brand-name" style="color: #fff;">CARD ACADEMY</div>
+            </div>
+            <div class="card-number">4129 •••• •••• 6868</div>
+            <div class="card-bottom">
+              <div>
+                <div class="card-holder">Học viên xuất sắc</div>
+                <div class="card-holder-name">SMART CARD USER</div>
+              </div>
+              <div class="card-type" style="color: var(--color-gold);">SIGNATURE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TRUST STATS STRIP -->
+  <section class="stats-strip">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">15,000<span>+</span></div>
+        <div class="stat-label">Học viên đã tham gia học</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50<span>+ Tỷ</span></div>
+        <div class="stat-label">Tiền hoàn & lợi ích đã tích lũy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">99.2<span>%</span></div>
+        <div class="stat-label">Học viên không dính nợ xấu CIC</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4.95<span>★</span></div>
+        <div class="stat-label">Điểm đánh giá chất lượng trung bình</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FEATURED COURSES SECTION -->
+  <section class="section section-light" id="courses">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-badge"><i class="fa-solid fa-book-bookmark"></i> Lộ Trình Đào Tạo Thực Chiến</span>
+        <h2 class="section-title">Khóa Học Kiến Thức Thẻ Tín Dụng Mới Nhất</h2>
+        <p class="section-subtitle">
+          Từ nhập môn cơ bản dành cho người chuẩn bị mở thẻ đến những chiến lược chi tiêu đẳng cấp cho dân tài chính và du lịch.
+        </p>
+      </div>
+
+      <!-- THANH CÔNG CỤ: TÌM KIẾM & BỘ LỌC DANH MỤC -->
+      <div class="courses-toolbar">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-category="all">Tất Cả Khóa Học</button>
+          <button class="filter-btn" data-category="f0">Nhập Môn F0</button>
+          <button class="filter-btn" data-category="cashback">Tối Ưu Hoàn Tiền</button>
+          <button class="filter-btn" data-category="miles">Săn Dặm Bay VIP</button>
+          <button class="filter-btn" data-category="cic">Quản Trị Nợ & CIC</button>
+          <button class="filter-btn" data-category="capital">Đòn Bẩy Vốn</button>
+        </div>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="courseSearchInput" class="search-input" placeholder="Tìm kiếm khóa học, giảng viên...">
+        </div>
+      </div>
+
+      <!-- LƯỚI KHÓA HỌC (ĐƯỢC RENDER QUA JS/COURSES.JS & APP.JS) -->
+      <div class="course-grid" id="courseGrid">
+        <!-- Javascript sẽ tải và render danh sách khóa học mẫu tự động tại đây -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VALUE PROPOSITION: TẠI SAO CHỌN CARD ACADEMY? -->
+  <section class="section section-white" id="features">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-badge"><i class="fa-solid fa-award"></i> Giá Trị Cốt Lõi</span>
+        <h2 class="section-title">Tại Sao Hơn 15,000+ Học Viên Chọn Card Academy?</h2>
+        <p class="section-subtitle">
+          Chúng tôi không dạy lý thuyết sáo rỗng. Mọi bài học đều bắt nguồn từ biểu phí, điều khoản thực tế của hơn 30 ngân hàng tại Việt Nam.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon-wrap">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <h3 class="feature-title">Giảng Viên Khối Thẻ Big4</h3>
+          <p class="feature-desc">
+            Đội ngũ chuyên gia từng trực tiếp xây dựng chính sách thẻ và thẩm định hạn mức tín dụng tại các ngân hàng lớn hàng đầu.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon-wrap">
+            <i class="fa-solid fa-money-bill-trend-up"></i>
+          </div>
+          <h3 class="feature-title">Bí Quyết Hoàn Tiền 100%</h3>
+          <p class="feature-desc">
+            Nắm chắc ma trận danh mục chi tiêu MCC code để luôn nhận trần hoàn tiền tối đa mà không bị ngân hàng từ chối trả thưởng.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon-wrap">
+            <i class="fa-solid fa-shield-virus"></i>
+          </div>
+          <h3 class="feature-title">Bảo Vệ Điểm Tín Dụng CIC</h3>
+          <p class="feature-desc">
+            Hiểu cách hệ thống tín dụng quốc gia chấm điểm để luôn nằm trong nhóm khách hàng tín nhiệm cao, mở đường vay vốn kinh doanh lãi thấp.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon-wrap">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="feature-title">Phòng Tránh Bẫy Gian Lận</h3>
+          <p class="feature-desc">
+            Cập nhật liên tục các thủ đoạn lừa đảo qua mạng, cách bảo vệ 3 số bảo mật CVV và quy trình phong tỏa thẻ khẩn cấp khi gặp sự cố.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INTERACTIVE CASHBACK CALCULATOR TEASER -->
+  <section class="section section-light" id="calculator">
+    <div class="container">
+      <div class="calculator-teaser">
+        <div class="calc-grid">
+          <div class="calc-info">
+            <span class="section-badge" style="background-color: rgba(244, 180, 0, 0.2); color: var(--color-gold); border-color: var(--color-gold);">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Công Cụ Tính Toán Nhanh
+            </span>
+            <h3>Bạn Đang Bỏ Lỡ Bao Nhiêu Tiền Hoàn Mỗi Năm?</h3>
+            <p>
+              Hầu hết mọi người chi tiêu sinh hoạt, siêu thị, ăn uống qua tiền mặt hoặc chuyển khoản thông thường mà không hề biết thẻ tín dụng hoàn tiền có thể mang lại từ <strong>15.000.000đ – 30.000.000đ</strong> tiền mặt mỗi năm hoàn toàn miễn phí.
+            </p>
+            <div style="display: flex; gap: 16px; align-items: center;">
+              <i class="fa-solid fa-circle-check" style="color: var(--color-gold); font-size: 1.2rem;"></i>
+              <span>Tính toán dựa trên chính sách hoàn tiền thẻ thực tế 2026.</span>
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <div class="calc-form-group">
+              <label for="cardTypeSelect">Hình thức chi tiêu chủ yếu của bạn:</label>
+              <select id="cardTypeSelect" class="form-control">
+                <option value="0.06">Ăn uống, Cà phê & Siêu thị (Hoàn tối ưu 6% - 10%)</option>
+                <option value="0.04">Mua sắm Online Shopee, Lazada, Tiki (Hoàn 4% - 6%)</option>
+                <option value="0.05">Bảo hiểm, Y tế & Giáo dục (Hoàn 5% - 8%)</option>
+                <option value="0.08">Du lịch, Đặt phòng & Vé máy bay (Hoàn 8% - 10%)</option>
+              </select>
+            </div>
+
+            <div class="calc-form-group">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <label for="spendSlider">Mức chi tiêu trung bình / tháng:</label>
+                <strong id="spendDisplay" style="color: var(--color-navy); font-size: 1rem;">15 triệu VNĐ / tháng</strong>
+              </div>
+              <div class="calc-range-wrap">
+                <input type="range" id="spendSlider" class="calc-slider" min="5" max="80" step="5" value="15">
+              </div>
+            </div>
+
+            <div class="calc-result-box">
+              <small style="color: var(--color-gray-600); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
+                Tiền hoàn ước tính bạn có thể nhận về:
+              </small>
+              <div class="calc-result-number" id="cashbackResult">
+                10.800.000 ₫ <span>/ năm</span>
+              </div>
+              <small style="color: var(--color-gray-500); display: block; margin-top: 6px;">
+                Đủ để tài trợ 1 chuyến du lịch nghỉ dưỡng hoặc sắm đồ công nghệ mới!
+              </small>
+            </div>
+
+            <div style="margin-top: 20px; text-align: center;">
+              <a href="#courses" class="btn btn-navy" style="width: 100%;">
+                Học Cách Lấy Lại Số Tiền Này Ngay <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. TESTIMONIALS (ĐÁNH GIÁ THỰC TẾ) -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-badge"><i class="fa-solid fa-comments"></i> Học Viên Nói Gì?</span>
+        <h2 class="section-title">Câu Chuyện Thành Công Cùng Card Academy</h2>
+        <p class="section-subtitle">
+          Hàng ngàn học viên đã thay đổi hoàn toàn thói quen tài chính và tận hưởng phong cách sống đẳng cấp nhờ thẻ tín dụng.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-quote">
+              "Trước đây mình rất sợ thẻ tín dụng vì nghe bảo dễ bị nợ ngập đầu. Nhờ khóa học F0 của Card Academy, mình tự tin mở 2 thẻ phù hợp, tháng nào cũng được hoàn gần 1.5 triệu tiền đi chợ và mua sắm!"
+            </p>
+          </div>
+          <div class="testi-author">
+            <div class="testi-avatar">MH</div>
+            <div>
+              <div class="testi-name">Mai Hương</div>
+              <div class="testi-role">Nhân viên Marketing, Hà Nội</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-quote">
+              "Khóa Săn Dặm Bay quá đỉnh! Năm vừa rồi cả hai vợ chồng mình bay du lịch Đà Nẵng và Thái Lan bằng vé máy bay đổi từ dặm thẻ, còn được ngồi phòng chờ VIP ăn buffet miễn phí."
+            </p>
+          </div>
+          <div class="testi-author">
+            <div class="testi-avatar">ĐQ</div>
+            <div>
+              <div class="testi-name">Đăng Quang</div>
+              <div class="testi-role">Kỹ sư Phần mềm, TP.HCM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-quote">
+              "Khóa học Quản trị CIC đã cứu vãn hồ sơ tín dụng của mình khi từng dính chậm thanh toán 1 ngày. Giờ điểm CIC của mình đã lên hạng 1 (AAA), vay mua nhà được duyệt với lãi suất ưu đãi nhất."
+            </p>
+          </div>
+          <div class="testi-author">
+            <div class="testi-avatar">VT</div>
+            <div>
+              <div class="testi-name">Văn Tuấn</div>
+              <div class="testi-role">Chủ Doanh nghiệp, Đà Nẵng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CTA BANNER & NEWSLETTER FORM -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">Sẵn Sàng Làm Chủ Chiếc Thẻ Tín Dụng Của Bạn?</h2>
+        <p class="cta-desc">
+          Nhập email để nhận ngay <strong>"Cẩm Nang So Sánh 30+ Thẻ Tín Dụng Tốt Nhất 2026"</strong> và danh sách mã miễn học phí từ Card Academy.
+        </p>
+
+        <form id="leadForm" style="display: flex; gap: 12px; max-width: 520px; margin: 0 auto; flex-wrap: wrap;">
+          <input type="email" required placeholder="Nhập địa chỉ email của bạn..." style="flex-grow: 1; padding: 14px 20px; border-radius: 10px; border: none; font-size: 1rem; outline: none;">
+          <button type="submit" class="btn btn-gold btn-lg" style="flex-shrink: 0;">
+            Nhận Tài Liệu Miễn Phí <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER (CHUẨN HỌC VIỆN TÀI CHÍNH) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Cột 1: Thông tin thương hiệu & Logo -->
+        <div>
+          <!-- LOGO CHÍNH THỨC TRÊN FOOTER -->
+          <a href="index.html" class="footer-brand-wrap" title="Card Academy">
+            <img src="assets/images/logo.png" alt="Card Academy Logo" class="footer-logo">
+          </a>
+          <p class="footer-about">
+            Card Academy là học viện đào tạo kiến thức thẻ tín dụng và kỹ năng tài chính cá nhân hàng đầu Việt Nam. Chúng tôi cam kết mang lại tri thức độc lập, minh bạch và an toàn cho người tiêu dùng.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="social-btn" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-btn" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          </div>
+        </div>
+
+        <!-- Cột 2: Khóa học nổi bật -->
+        <div>
+          <h4 class="footer-title">Khóa Học Nổi Bật</h4>
+          <ul class="footer-links">
+            <li><a href="#courses"><i class="fa-solid fa-angle-right"></i> Nhập môn thẻ F0</a></li>
+            <li><a href="#courses"><i class="fa-solid fa-angle-right"></i> Tối ưu hoàn tiền Cashback</a></li>
+            <li><a href="#courses"><i class="fa-solid fa-angle-right"></i> Săn dặm bay du lịch VIP</a></li>
+            <li><a href="#courses"><i class="fa-solid fa-angle-right"></i> Quản trị nợ & Điểm CIC</a></li>
+            <li><a href="#courses"><i class="fa-solid fa-angle-right"></i> Tận dụng vốn 45 ngày 0%</a></li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Về học viện & Hỗ trợ -->
+        <div>
+          <h4 class="footer-title">Thông Tin & Hỗ Trợ</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> Giới thiệu Card Academy</a></li>
+            <li><a href="about.html#instructors"><i class="fa-solid fa-angle-right"></i> Đội ngũ giảng viên</a></li>
+            <li><a href="login.html"><i class="fa-solid fa-angle-right"></i> Đăng nhập học viên</a></li>
+            <li><a href="login.html?role=admin"><i class="fa-solid fa-lock"></i> Khu vực Quản trị viên</a></li>
+            <li><a href="#"><i class="fa-solid fa-angle-right"></i> Chính sách bảo mật</a></li>
+          </ul>
+        </div>
+
+        <!-- Cột 4: Liên hệ -->
+        <div>
+          <h4 class="footer-title">Trụ Sở Đào Tạo</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Tòa nhà Financial Tower, 180 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>Hotline: 1900 888 666 (8:00 - 21:00)</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: contact@cardacademy.vn</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Chứng chỉ an toàn thông tin tài chính ISO 27001</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DÒNG BẢN QUYỀN -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>Card Academy</strong>. Bản quyền thuộc về Dự án Tốt nghiệp Vibe Coding. Mọi quyền được bảo lưu.
+        </div>
+        <div>
+          Thiết kế chuẩn mực giao diện Học viện Tài chính hiện đại.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

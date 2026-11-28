@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập & Đăng Ký – Card Academy</title>
+  <meta name="description" content="Đăng nhập tài khoản học viên Card Academy để truy cập các khóa học thẻ tín dụng và theo dõi lộ trình tài chính.">
+  
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: var(--color-light);">
+
+  <!-- HEADER RÚT GỌN CHO TRANG ĐĂNG NHẬP -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo-container" title="Về trang chủ Card Academy">
+        <img src="assets/images/logo.png" alt="Card Academy Logo" class="brand-logo">
+      </a>
+
+      <div style="font-size: 0.95rem; color: var(--color-gray-600);">
+        Bạn chưa có tài khoản? <a href="#" id="toggleToRegisterLink" style="color: var(--color-navy); font-weight: 700; text-decoration: underline;">Đăng ký miễn phí</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- AUTH FORM CONTAINER -->
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div style="text-align: center; margin-bottom: 28px;">
+        <h2 id="authFormTitle" style="color: var(--color-navy); font-size: 1.8rem; margin-bottom: 8px;">Đăng Nhập Tài Khoản</h2>
+        <p id="authFormSubtitle" style="color: var(--color-gray-500); font-size: 0.95rem;">
+          Truy cập hệ thống bài giảng và cẩm nang thẻ tín dụng
+        </p>
+      </div>
+
+      <!-- TABS CHUYỂN ĐỔI LOGIN / REGISTER -->
+      <div style="display: flex; background: var(--color-light); border-radius: var(--radius-md); padding: 4px; margin-bottom: 24px;">
+        <button id="tabLogin" style="flex: 1; padding: 10px; border: none; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; background: #fff; color: var(--color-navy); box-shadow: var(--shadow-sm);">
+          Đăng Nhập
+        </button>
+        <button id="tabRegister" style="flex: 1; padding: 10px; border: none; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; background: transparent; color: var(--color-gray-600);">
+          Đăng Ký
+        </button>
+      </div>
+
+      <!-- THÔNG BÁO TRẠNG THÁI ĐĂNG NHẬP / ĐĂNG KÝ -->
+      <div id="authAlertBox" style="display: none; padding: 12px 14px; border-radius: var(--radius-md); font-size: 0.88rem; margin-bottom: 18px; border-left: 4px solid transparent;"></div>
+
+      <!-- FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
+      <form id="authForm">
+        <!-- Trường họ tên (chỉ hiện khi đăng ký) -->
+        <div class="form-group" id="fullNameGroup" style="display: none;">
+          <label class="form-label" for="fullNameInput">Họ và tên của bạn</label>
+          <input type="text" id="fullNameInput" class="form-control" placeholder="Ví dụ: Nguyễn Văn An">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="emailInput">Địa chỉ Email</label>
+          <input type="email" id="emailInput" required class="form-control" placeholder="name@example.com">
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label class="form-label" for="passwordInput" style="margin-bottom: 0;">Mật khẩu</label>
+            <a href="#" id="forgotPasswordLink" style="font-size: 0.85rem; color: var(--color-navy); font-weight: 600;">Quên mật khẩu?</a>
+          </div>
+          <input type="password" id="passwordInput" required class="form-control" placeholder="••••••••">
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--color-gray-600); cursor: pointer;">
+            <input type="checkbox" checked style="accent-color: var(--color-gold);">
+            <span>Ghi nhớ phiên đăng nhập trên thiết bị này</span>
+          </label>
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="btn btn-gold btn-lg" style="width: 100%; margin-bottom: 20px;">
+          Đăng Nhập Ngay <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- ĐĂNG NHẬP QUA MẠNG XÃ HỘI -->
+      <div style="position: relative; text-align: center; margin: 24px 0;">
+        <hr style="border: none; border-top: 1px solid var(--color-gray-200);">
+        <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 0 12px; font-size: 0.8rem; color: var(--color-gray-400); text-transform: uppercase;">Hoặc tiếp tục với</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <button class="btn btn-outline-navy btn-sm" style="width: 100%;" onclick="alert('Tích hợp Google OAuth sẽ kích hoạt trong Giai đoạn 3.')">
+          <i class="fa-brands fa-google" style="color: #ea4335;"></i> Google
+        </button>
+        <button class="btn btn-outline-navy btn-sm" style="width: 100%;" onclick="alert('Tích hợp Apple ID sẽ kích hoạt trong Giai đoạn 3.')">
+          <i class="fa-brands fa-apple"></i> Apple
+        </button>
+      </div>
+
+      <!-- HỘP THÔNG TIN MẪU GIAI ĐOẠN 1 & KHU VỰC QUẢN TRỊ VIÊN -->
+      <div style="margin-top: 24px; padding: 14px; background: var(--color-light); border-radius: var(--radius-md); font-size: 0.85rem; color: var(--color-navy); border-left: 3px solid var(--color-gold);">
+        <strong><i class="fa-solid fa-user-shield"></i> Khu vực Quản trị viên (Admin Area):</strong>
+        <p style="margin: 6px 0 10px; color: var(--color-gray-600); font-size: 0.8rem;">
+          Dành riêng cho giảng viên và ban quản trị học viện quản lý danh mục khóa học.
+        </p>
+        <a href="admin.html" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;">
+          <i class="fa-solid fa-gauge-high"></i> Vào Trang Quản Trị Khóa Học &rarr;
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="padding: 30px 0 20px;">
+    <div class="container text-center" style="font-size: 0.85rem; color: rgba(255,255,255,0.7);">
+      © 2026 Card Academy – Dự án thi kết thúc môn Vibe Coding. Mọi quyền được bảo lưu.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase.js"></script>
+  <script>
+    // Logic chuyển đổi giao diện Đăng nhập / Đăng ký & Xác thực Supabase Auth
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const fullNameGroup = document.getElementById("fullNameGroup");
+    const authFormTitle = document.getElementById("authFormTitle");
+    const authFormSubtitle = document.getElementById("authFormSubtitle");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const toggleToRegisterLink = document.getElementById("toggleToRegisterLink");
+    const authAlertBox = document.getElementById("authAlertBox");
+    const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+
+    let isRegisterMode = false;
+
+    function showAuthAlert(message, type = "info") {
+      if (!authAlertBox) return;
+      authAlertBox.style.display = "block";
+      if (type === "error") {
+        authAlertBox.style.background = "#fef2f2";
+        authAlertBox.style.color = "#991b1b";
+        authAlertBox.style.borderLeftColor = "#dc2626";
+      } else if (type === "success") {
+        authAlertBox.style.background = "#f0fdf4";
+        authAlertBox.style.color = "#166534";
+        authAlertBox.style.borderLeftColor = "#16a34a";
+      } else {
+        authAlertBox.style.background = "var(--color-light)";
+        authAlertBox.style.color = "var(--color-navy)";
+        authAlertBox.style.borderLeftColor = "var(--color-gold)";
+      }
+      authAlertBox.innerHTML = message;
+    }
+
+    function hideAuthAlert() {
+      if (authAlertBox) authAlertBox.style.display = "none";
+    }
+
+    function setAuthMode(isRegister) {
+      isRegisterMode = isRegister;
+      hideAuthAlert();
+      if (isRegister) {
+        tabRegister.style.background = "#fff";
+        tabRegister.style.color = "var(--color-navy)";
+        tabRegister.style.boxShadow = "var(--shadow-sm)";
+        tabLogin.style.background = "transparent";
+        tabLogin.style.color = "var(--color-gray-600)";
+        tabLogin.style.boxShadow = "none";
+        fullNameGroup.style.display = "block";
+        authFormTitle.innerText = "Tạo Tài Khoản Học Viên";
+        authFormSubtitle.innerText = "Tham gia học viện để nhận trọn bộ tài liệu thẻ tín dụng";
+        authSubmitBtn.innerHTML = 'Đăng Ký Tài Khoản Mới <i class="fa-solid fa-user-plus"></i>';
+      } else {
+        tabLogin.style.background = "#fff";
+        tabLogin.style.color = "var(--color-navy)";
+        tabLogin.style.boxShadow = "var(--shadow-sm)";
+        tabRegister.style.background = "transparent";
+        tabRegister.style.color = "var(--color-gray-600)";
+        tabRegister.style.boxShadow = "none";
+        fullNameGroup.style.display = "none";
+        authFormTitle.innerText = "Đăng Nhập Tài Khoản";
+        authFormSubtitle.innerText = "Truy cập hệ thống bài giảng và cẩm nang thẻ tín dụng";
+        authSubmitBtn.innerHTML = 'Đăng Nhập Ngay <i class="fa-solid fa-arrow-right"></i>';
+      }
+    }
+
+    tabLogin.addEventListener("click", () => setAuthMode(false));
+    tabRegister.addEventListener("click", () => setAuthMode(true));
+    toggleToRegisterLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      setAuthMode(true);
+    });
+
+    // Kiểm tra nếu đã có phiên đăng nhập khi mở trang login.html
+    document.addEventListener("DOMContentLoaded", async () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("reason") === "admin_required") {
+        showAuthAlert('<i class="fa-solid fa-shield-halved"></i> Vui lòng đăng nhập bằng tài khoản <strong>Quản trị viên (Admin)</strong> để truy cập trang quản trị.', "info");
+      }
+
+      if (window.CardAcademySupabase && window.CardAcademySupabase.isReady()) {
+        const user = await window.CardAcademySupabase.getCurrentUser();
+        if (user) {
+          const isAdmin = await window.CardAcademySupabase.isAdminUser(user.id);
+          if (params.get("redirect") === "admin.html" && isAdmin) {
+            window.location.href = "admin.html";
+            return;
+          }
+          showAuthAlert(
+            `<i class="fa-solid fa-circle-check"></i> Bạn đang đăng nhập với tài khoản <strong>${user.email}</strong>${isAdmin ? ' (Quản trị viên)' : ''}.`,
+            "success"
+          );
+        }
+      }
+    });
+
+    // Quên mật khẩu qua Supabase Auth
+    if (forgotPasswordLink) {
+      forgotPasswordLink.addEventListener("click", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("emailInput").value.trim();
+        if (!email) {
+          showAuthAlert('<i class="fa-solid fa-triangle-exclamation"></i> Vui lòng nhập địa chỉ Email vào ô bên dưới trước khi bấm Quên mật khẩu.', "error");
+          return;
+        }
+        if (!window.CardAcademySupabase || !window.CardAcademySupabase.isReady()) {
+          showAuthAlert("Supabase chưa sẵn sàng để khôi phục mật khẩu.", "error");
+          return;
+        }
+        const { error } = await window.CardAcademySupabase.resetPassword(email);
+        if (error) {
+          showAuthAlert(`<i class="fa-solid fa-circle-xmark"></i> Không thể gửi email đặt lại mật khẩu: ${error.message}`, "error");
+        } else {
+          showAuthAlert(`<i class="fa-solid fa-envelope-circle-check"></i> Đã gửi hướng dẫn đặt lại mật khẩu tới <strong>${email}</strong>.`, "success");
+        }
+      });
+    }
+
+    // Xử lý Submit Đăng nhập / Đăng ký
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAuthAlert();
+
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const fullName = document.getElementById("fullNameInput").value.trim();
+
+      if (!window.CardAcademySupabase || !window.CardAcademySupabase.isReady()) {
+        showAuthAlert("Kết nối Supabase chưa sẵn sàng. Vui lòng kiểm tra js/supabase.js.", "error");
+        return;
+      }
+
+      const originalBtnHtml = authSubmitBtn.innerHTML;
+      authSubmitBtn.disabled = true;
+      authSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý...';
+
+      try {
+        if (isRegisterMode) {
+          const { data, error } = await window.CardAcademySupabase.signUpWithEmail(email, password, fullName);
+          if (error) {
+            showAuthAlert(`<i class="fa-solid fa-circle-xmark"></i> Đăng ký thất bại: ${error.message}`, "error");
+          } else if (data?.user && !data?.session) {
+            showAuthAlert(`<i class="fa-solid fa-envelope-circle-check"></i> Đăng ký thành công! Vui lòng kiểm tra hộp thư <strong>${email}</strong> để xác nhận tài khoản.`, "success");
+          } else {
+            showAuthAlert(`<i class="fa-solid fa-circle-check"></i> Tạo tài khoản thành công! Đang chuyển hướng...`, "success");
+            setTimeout(() => { window.location.href = "index.html"; }, 900);
+          }
+        } else {
+          const { data, error } = await window.CardAcademySupabase.signInWithEmail(email, password);
+          if (error) {
+            showAuthAlert(`<i class="fa-solid fa-circle-xmark"></i> Đăng nhập thất bại: ${error.message}`, "error");
+          } else if (data?.user) {
+            const isAdmin = await window.CardAcademySupabase.isAdminUser(data.user.id);
+            const params = new URLSearchParams(window.location.search);
+            const wantsAdmin = params.get("role") === "admin" || params.get("redirect") === "admin.html";
+
+            if (isAdmin) {
+              showAuthAlert(`<i class="fa-solid fa-user-shield"></i> Xác thực Quản trị viên thành công! Đang vào trang quản trị...`, "success");
+              setTimeout(() => { window.location.href = "admin.html"; }, 700);
+            } else if (wantsAdmin) {
+              showAuthAlert(`<i class="fa-solid fa-triangle-exclamation"></i> Tài khoản <strong>${email}</strong> không có quyền Quản trị viên (không nằm trong bảng <code>admin_users</code>).`, "error");
+            } else {
+              showAuthAlert(`<i class="fa-solid fa-circle-check"></i> Đăng nhập thành công! Đang chuyển về Trang chủ...`, "success");
+              setTimeout(() => { window.location.href = "index.html"; }, 700);
+            }
+          }
+        }
+      } catch (err) {
+        showAuthAlert(`<i class="fa-solid fa-circle-xmark"></i> Đã xảy ra lỗi: ${err.message || err}`, "error");
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.innerHTML = originalBtnHtml;
+      }
+    });
+  </script>
+</body>
+</html>
